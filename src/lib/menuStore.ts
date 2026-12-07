@@ -20,7 +20,9 @@ export type StoredProduct = {
 
 type StoreData = { products: StoredProduct[] };
 
-const STORE_PATH = path.join(process.cwd(), "data", "menu.json");
+// MENU_STORE_PATH keeps admin edits outside the deploy folder so a git push cannot overwrite them.
+const BUNDLED_PATH = path.join(process.cwd(), "data", "menu.json");
+const STORE_PATH = process.env.MENU_STORE_PATH ? path.resolve(process.env.MENU_STORE_PATH) : BUNDLED_PATH;
 
 function localProductsToStore(): StoredProduct[] {
   const products: StoredProduct[] = [];
@@ -48,12 +50,26 @@ function localProductsToStore(): StoredProduct[] {
   return products;
 }
 
-async function ensureStore(): Promise<StoreData> {
+async function readStore(file: string): Promise<StoreData | null> {
   try {
-    const raw = await fs.readFile(STORE_PATH, "utf-8");
+    const raw = await fs.readFile(file, "utf-8");
     const data = JSON.parse(raw.replace(/^\uFEFF/, "")) as StoreData;
     if (data && Array.isArray(data.products)) return data;
   } catch {}
+  return null;
+}
+
+async function ensureStore(): Promise<StoreData> {
+  const current = await readStore(STORE_PATH);
+  if (current) return current;
+  // First run with MENU_STORE_PATH: seed from the repo copy instead of the built-in defaults.
+  if (STORE_PATH !== BUNDLED_PATH) {
+    const bundled = await readStore(BUNDLED_PATH);
+    if (bundled) {
+      await writeStore(bundled);
+      return bundled;
+    }
+  }
   const initial: StoreData = { products: localProductsToStore() };
   await writeStore(initial);
   return initial;
