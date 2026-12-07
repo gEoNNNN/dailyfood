@@ -49,7 +49,7 @@ export default function MenuPage() {
       <section className={styles.hero} data-label={t.backgroundLabel}><span className={styles.kicker} data-reveal="left">{t.kicker}</span><h1 data-reveal="left" data-reveal-delay="1">{t.title}</h1><p data-reveal="up" data-reveal-delay="2">{t.intro}</p><div className={styles.heroStamp} data-reveal="scale" data-reveal-delay="3"><b>{menuCategories.length}</b><span>{t.stamp}</span></div></section>
 
       <div className={styles.menuContent} id="categorii">
-        {menuCategories.map((category, categoryIndex) => (
+        {menuCategories.map((category) => (
           <section className={styles.category} id={category.id} key={category.id}>
             <div className={styles.categoryHeading} data-reveal="left"><span>{category.number}</span><div><h2>{category.name[currentLanguage]}</h2><p>{category.note[currentLanguage]}</p></div></div>
             <div className={styles.itemsGrid}>
@@ -70,7 +70,7 @@ export default function MenuPage() {
                   </article>
                 );
               })}
-              {categoryIndex === 1 && <aside className={styles.promoCard} data-reveal="scale" data-reveal-delay="2"><span>{t.promoKicker}</span><b>{t.promoTitle}</b><p>{t.promoText}</p></aside>}
+              {category.id === "burger" && <aside className={styles.promoCard} data-reveal="scale" data-reveal-delay="2"><span>{t.promoKicker}</span><b>{t.promoTitle}</b><p>{t.promoText}</p></aside>}
             </div>
           </section>
         ))}

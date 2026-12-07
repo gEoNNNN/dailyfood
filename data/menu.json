@@ -752,7 +752,7 @@
     },
     {
       "id": "combo-crispy-hot-dog",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Combo Crispy Hot-Dog",
       "name_ru": "Комбо с хрустящим хот-догом",
       "description_ro": "Crispy hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)",
@@ -767,7 +767,7 @@
     },
     {
       "id": "crispy-hot-dog",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Crispy Hot-Dog 260g",
       "name_ru": "Хрустящий хот-дог 260 г",
       "description_ro": "Chiflă, crispy nuggets pui, iceberg, sos cheddar, sos garlic",
@@ -782,7 +782,7 @@
     },
     {
       "id": "combo-hot-dog-classic",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Combo Hot-Dog Classic",
       "name_ru": "Комбо с классическим хот-догом",
       "description_ro": "Classic hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)",
@@ -797,7 +797,7 @@
     },
     {
       "id": "hot-dog-classic",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Hot-Dog Classic",
       "name_ru": "Классический хот-дог",
       "description_ro": "Chiflă, crenvurșcă porc-vită, morcov coreean, sos",
@@ -812,7 +812,7 @@
     },
     {
       "id": "combo-hot-dog-cheddar",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Combo Hot-Dog Cheddar",
       "name_ru": "Комбо с хот-догом с чеддером",
       "description_ro": "Cheddar hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)",
@@ -827,7 +827,7 @@
     },
     {
       "id": "hot-dog-cheddar",
-      "category": "croki-menu",
+      "category": "hotdog",
       "name_ro": "Hot-Dog Cheddar",
       "name_ru": "Хот-дог с чеддером",
       "description_ro": "Chiflă, crenvurșcă porc-vită, cheddar, sos, ceapă prăjită",

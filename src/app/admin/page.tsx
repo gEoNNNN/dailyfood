@@ -20,11 +20,12 @@ type StoredProduct = {
 };
 
 const categories = [
+  { id: "promotii", label: "Promoții" },
   { id: "kebab", label: "Kebab" },
   { id: "burger", label: "Burger" },
   { id: "kebab-menu", label: "Kebab Menu" },
   { id: "burger-menu", label: "Burger Menu" },
-  { id: "promotii", label: "Promoții" },
+  { id: "hotdog", label: "Hot Dog" },
   { id: "croki-menu", label: "Croki Menu" },
   { id: "salate", label: "Salate" },
   { id: "bauturi", label: "Băuturi" },

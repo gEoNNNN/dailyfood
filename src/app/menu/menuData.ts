@@ -71,7 +71,7 @@ import sosUsturoi from "../../meniu/sos usturoi.jpg";
 import specialBurgerMeniu from "../../meniu/special burger meniu.png";
 
 export type Language = "ro" | "ru";
-export type CategoryId = "kebab" | "burger" | "kebab-menu" | "burger-menu" | "promotii" | "croki-menu" | "salate" | "bauturi";
+export type CategoryId = "promotii" | "kebab" | "burger" | "kebab-menu" | "burger-menu" | "hotdog" | "croki-menu" | "salate" | "bauturi";
 export type LocalizedText = Record<Language, string>;
 
 export type MenuProduct = {
@@ -170,13 +170,16 @@ const promotionItems: MenuProduct[] = [
   product("combo-trei-kebab-efes", "Combo 3 Kebab + 3 Efes", "Комбо 3 кебаба + 3 Efes", 330, comboTreiKebabEfes, { ro: "3 Kebab de Pui și 3 Efes 0.5l.", ru: "3 кебаба с курицей и 3 Efes 0,5 л." }, tag("Promo", "Промо"), "contain"),
 ];
 
-const crokiItems: MenuProduct[] = [
+const hotDogItems: MenuProduct[] = [
   product("combo-crispy-hot-dog", "Combo Crispy Hot-Dog", "Комбо с хрустящим хот-догом", 105, comboCrispyHotDog, { ro: "Crispy hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)", ru: "Хрустящий хот-дог, картофель фри, соус на выбор (BBQ, кетчуп, чесночный, острый), напиток 0,5 л на выбор (Coca-Cola, Fanta, Sprite)" }),
   product("crispy-hot-dog", "Crispy Hot-Dog 260g", "Хрустящий хот-дог 260 г", 65, crispyHotDog, { ro: "Chiflă, crispy nuggets pui, iceberg, sos cheddar, sos garlic", ru: "Булочка, хрустящие куриные наггетсы, салат айсберг, соус чеддер, чесночный соус" }),
   product("combo-hot-dog-classic", "Combo Hot-Dog Classic", "Комбо с классическим хот-догом", 95, comboClassicHotDog, { ro: "Classic hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)", ru: "Классический хот-дог, картофель фри, соус на выбор (BBQ, кетчуп, чесночный, острый), напиток 0,5 л на выбор (Coca-Cola, Fanta, Sprite)" }),
   product("hot-dog-classic", "Hot-Dog Classic", "Классический хот-дог", 50, hotDogClassic, { ro: "Chiflă, crenvurșcă porc-vită, morcov coreean, sos", ru: "Булочка, сосиска из свинины и говядины, морковь по-корейски, соус" }, undefined, "contain"),
   product("combo-hot-dog-cheddar", "Combo Hot-Dog Cheddar", "Комбо с хот-догом с чеддером", 100, comboCheddarHotDog, { ro: "Cheddar hotdog, cartofi pai, sos la alegere (BBQ, ketchup, garlic, iute), băutură 0.5l la alegere (Coca-Cola, Fanta, Sprite)", ru: "Хот-дог с чеддером, картофель фри, соус на выбор (BBQ, кетчуп, чесночный, острый), напиток 0,5 л на выбор (Coca-Cola, Fanta, Sprite)" }),
   product("hot-dog-cheddar", "Hot-Dog Cheddar", "Хот-дог с чеддером", 60, cheddarHotDog, { ro: "Chiflă, crenvurșcă porc-vită, cheddar, sos, ceapă prăjită", ru: "Булочка, сосиска из свинины и говядины, чеддер, соус, жареный лук" }, undefined, "contain"),
+];
+
+const crokiItems: MenuProduct[] = [
   product("inele-calamar", "Inele de Calamar (8 buc.)", "Кольца кальмара (8 шт.)", 70, ineleCalamar, { ro: "Inele de calamar (8 buc.) + sos", ru: "Кольца кальмара (8 шт.) + соус" }),
   product("nuggets-pui", "Nuggets de Pui 220g", "Куриные наггетсы 220 г", 75, nuggets, { ro: "Nuggets de pui 220g + sos", ru: "Куриные наггетсы 220 г + соус" }),
   product("cheese-sticks", "Cheese Sticks 170g", "Сырные палочки 170 г", 60, cheeseSticks, { ro: "Cheese Sticks 170g + sos", ru: "Сырные палочки 170 г + соус" }),
@@ -209,12 +212,13 @@ const drinkItems: MenuProduct[] = [
 ];
 
 export const menuCategories: MenuCategory[] = [
-  { id: "kebab", number: "01", name: { ro: "Kebab", ru: "Кебаб" }, note: { ro: "Kebaburi pregătite proaspăt, pentru orice poftă.", ru: "Свежие кебабы на любой вкус." }, items: kebabItems },
-  { id: "burger", number: "02", name: { ro: "Burger", ru: "Бургеры" }, note: { ro: "Burgeri generoși, făcuți la comandă.", ru: "Сытные бургеры, приготовленные на заказ." }, items: burgerItems },
-  { id: "kebab-menu", number: "03", name: { ro: "Kebab Menu", ru: "Кебаб-меню" }, note: { ro: "Combinații complete cu kebabul preferat.", ru: "Полные наборы с любимым кебабом." }, items: kebabMenuItems },
-  { id: "burger-menu", number: "04", name: { ro: "Burger Menu", ru: "Бургер-меню" }, note: { ro: "Burgerul preferat într-o combinație completă.", ru: "Любимый бургер в составе полного набора." }, items: burgerMenuItems },
-  { id: "promotii", number: "05", name: { ro: "Promoții", ru: "Акции" }, note: { ro: "Combo-uri avantajoase pentru familie și prieteni.", ru: "Выгодные комбо для семьи и друзей." }, items: promotionItems },
-  { id: "croki-menu", number: "06", name: { ro: "Croki Menu", ru: "Croki-меню" }, note: { ro: "Gustări, hot dog și sosuri pentru orice poftă.", ru: "Закуски, хот-доги и соусы на любой вкус." }, items: crokiItems },
-  { id: "salate", number: "07", name: { ro: "Salate", ru: "Салаты" }, note: { ro: "Alegeri proaspete și colorate.", ru: "Свежие и яркие блюда." }, items: saladItems },
-  { id: "bauturi", number: "08", name: { ro: "Băuturi Răcoritoare", ru: "Напитки" }, note: { ro: "Reci, exact cum trebuie lângă ceva fierbinte.", ru: "Холодные — идеальная пара для горячих блюд." }, items: drinkItems },
+  { id: "promotii", number: "01", name: { ro: "Promoții", ru: "Акции" }, note: { ro: "Combo-uri avantajoase pentru familie și prieteni.", ru: "Выгодные комбо для семьи и друзей." }, items: promotionItems },
+  { id: "kebab", number: "02", name: { ro: "Kebab", ru: "Кебаб" }, note: { ro: "Kebaburi pregătite proaspăt, pentru orice poftă.", ru: "Свежие кебабы на любой вкус." }, items: kebabItems },
+  { id: "burger", number: "03", name: { ro: "Burger", ru: "Бургеры" }, note: { ro: "Burgeri generoși, făcuți la comandă.", ru: "Сытные бургеры, приготовленные на заказ." }, items: burgerItems },
+  { id: "kebab-menu", number: "04", name: { ro: "Kebab Menu", ru: "Кебаб-меню" }, note: { ro: "Combinații complete cu kebabul preferat.", ru: "Полные наборы с любимым кебабом." }, items: kebabMenuItems },
+  { id: "burger-menu", number: "05", name: { ro: "Burger Menu", ru: "Бургер-меню" }, note: { ro: "Burgerul preferat într-o combinație completă.", ru: "Любимый бургер в составе полного набора." }, items: burgerMenuItems },
+  { id: "hotdog", number: "06", name: { ro: "Hot Dog", ru: "Хот-доги" }, note: { ro: "Hot dog-uri și combo-uri complete.", ru: "Хот-доги и полные комбо-наборы." }, items: hotDogItems },
+  { id: "croki-menu", number: "07", name: { ro: "Croki Menu", ru: "Croki-меню" }, note: { ro: "Gustări crocante și sosuri pentru orice poftă.", ru: "Хрустящие закуски и соусы на любой вкус." }, items: crokiItems },
+  { id: "salate", number: "08", name: { ro: "Salate", ru: "Салаты" }, note: { ro: "Alegeri proaspete și colorate.", ru: "Свежие и яркие блюда." }, items: saladItems },
+  { id: "bauturi", number: "09", name: { ro: "Băuturi Răcoritoare", ru: "Напитки" }, note: { ro: "Reci, exact cum trebuie lângă ceva fierbinte.", ru: "Холодные — идеальная пара для горячих блюд." }, items: drinkItems },
 ];

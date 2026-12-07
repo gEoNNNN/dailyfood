@@ -18,7 +18,7 @@ function json(body: object, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-const categoryIds: string[] = ["kebab", "burger", "kebab-menu", "burger-menu", "promotii", "croki-menu", "salate", "bauturi"];
+const categoryIds: string[] = ["promotii", "kebab", "burger", "kebab-menu", "burger-menu", "hotdog", "croki-menu", "salate", "bauturi"];
 
 function parseProduct(body: unknown): StoredProduct | null {
   if (!body || typeof body !== "object") return null;

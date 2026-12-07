@@ -7,11 +7,12 @@ import { useLanguage } from "./LanguageProvider";
 import styles from "./global-ui.module.css";
 
 const categories = [
+  { id: "promotii", ro: "Promoții", ru: "Акции" },
   { id: "kebab", ro: "Kebab", ru: "Кебаб" },
   { id: "burger", ro: "Burger", ru: "Бургер" },
   { id: "kebab-menu", ro: "Kebab Menu", ru: "Кебаб-меню" },
   { id: "burger-menu", ro: "Burger Menu", ru: "Бургер-меню" },
-  { id: "promotii", ro: "Promoții", ru: "Акции" },
+  { id: "hotdog", ro: "Hot Dog", ru: "Хот-доги" },
   { id: "croki-menu", ro: "Croki Menu", ru: "Croki-меню" },
   { id: "salate", ro: "Salate", ru: "Салаты" },
   { id: "bauturi", ro: "Băuturi", ru: "Напитки" },
